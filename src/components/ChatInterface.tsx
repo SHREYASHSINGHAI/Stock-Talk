@@ -10,7 +10,7 @@ export default function ChatInterface({ onActionTriggered }: { onActionTriggered
     onFinish: (event) => {
       const message = event.message;
       const hasToolParts = message?.parts?.some(
-        (p: any) => p.type === 'tool-invocation'
+        (p: any) => p.type.startsWith('tool-')
       );
       if (hasToolParts) {
         onActionTriggered();
@@ -31,7 +31,7 @@ export default function ChatInterface({ onActionTriggered }: { onActionTriggered
     const lastMessage = messages[messages.length - 1];
     if (lastMessage?.role === 'assistant') {
       const hasToolParts = lastMessage.parts?.some(
-        (p: any) => p.type === 'tool-invocation'
+        (p: any) => p.type.startsWith('tool-')
       );
       if (hasToolParts) {
         onActionTriggered();
